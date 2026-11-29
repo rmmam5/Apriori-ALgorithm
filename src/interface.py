@@ -118,16 +118,25 @@ if run_button:
                 "The Association",
             ],
         )
+        strong_rules_df = rules_df[
+            rules_df["Confidence"] >= min_confidence
+        ].reset_index(drop=True)
 
         st.success(f"Analyzed {len(transactions)} transactions.")
 
-        metric1, metric2, metric3 = st.columns(3)
+        metric1, metric2, metric3, metric4 = st.columns(4)
         metric1.metric("Transactions", len(transactions))
         metric2.metric("Frequent itemsets", len(frequent_df))
         metric3.metric("Association rules", len(rules_df))
+        metric4.metric("Strong association rules", len(strong_rules_df))
 
-        tab_itemsets, tab_rules, tab_visualization = st.tabs(
-            ["Frequent Itemsets", "Association Rules", "Visualization"]
+        tab_itemsets, tab_rules, tab_strong_rules, tab_visualization = st.tabs(
+            [
+                "Frequent Itemsets",
+                "All Association Rules",
+                "Strong Association Rules",
+                "Visualization",
+            ]
         )
 
         with tab_itemsets:
@@ -144,19 +153,26 @@ if run_button:
                 )
 
         with tab_rules:
-            st.subheader("Association Rules")
+            st.subheader("All Association Rules")
             if rules_df.empty:
-                st.warning(
-                    "No association rules matched the Minimum Confidence."
-                )
+                st.warning("No association rules were generated.")
             else:
                 st.dataframe(rules_df, use_container_width=True)
                 st.download_button(
-                    "Export Association rules as CSV",
+                    "Export All Association Rules as CSV",
                     data=rules_df.to_csv(index=False).encode("utf-8-sig"),
                     file_name="association_rules.csv",
                     mime="text/csv",
                 )
+
+        with tab_strong_rules:
+            st.subheader("Strong Association Rules")
+            if strong_rules_df.empty:
+                st.info(
+                    "No association rules meet the Minimum Confidence."
+                )
+            else:
+                st.dataframe(strong_rules_df, use_container_width=True)
 
         with tab_visualization:
             st.subheader("Frequent Itemsets Support Chart")

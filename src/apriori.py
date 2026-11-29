@@ -29,7 +29,7 @@ def apriori(transactions, min_support):
             for b in current:
                 u = a | b
                 if len(u) == k and u not in candidates:
-                    ok = True
+                    ok = True  # pruning
                     for x in u:
                         if (u - {x}) not in current:
                             ok = False

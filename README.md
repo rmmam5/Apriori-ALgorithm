@@ -6,7 +6,7 @@ A Python application that analyzes transaction data from Excel to find frequent 
 
 - Read transaction data from Excel.
 - Generate frequent itemsets by level (L1, L2, ..., Lk) and calculate support.
-- Generate association rules using minimum confidence.
+- Generate all association rules and identify strong rules using minimum confidence.
 - Calculate confidence and lift, and classify associations based on lift.
 - Display support charts and export itemsets and rules as CSV.
 - Adjust minimum support and confidence in the Streamlit interface.
@@ -59,7 +59,8 @@ The interface defaults to minimum support `0.60` and minimum confidence `0.80`; 
 ## Results
 
 - **Frequent Itemsets**: itemsets, support values, sizes, and levels.
-- **Association Rules**: antecedent, consequent, support, confidence, lift, and association classification. Rules are filtered by minimum confidence, not by lift.
+- **All Association Rules**: every generated rule, with antecedent, consequent, support, confidence, lift, and association classification.
+- **Strong Association Rules**: all rules whose confidence meets the minimum confidence appear together in one tab.
 - **Visualization**: bar chart of frequent itemset support.
 - **CSV export**: download frequent itemsets and association rules.
 - The Matplotlib chart is saved to `outputs/charts/frequent_itemsets.png`.

@@ -34,17 +34,17 @@ def generate_association_rules(levels, supports, min_confidence):
 
                 confidence = (support_itemset / support_antecedent)
                 # Determine Accepted Rules
-                if confidence >= min_confidence:
-                    lift = (confidence / support_consequent)
-                    if lift > 1:
-                        Result = "+Ve association"
-                    elif lift == 1:
-                        Result = "No Association"
-                    else:
-                        Result = "-Ve association"
+                # if confidence >= min_confidence:
+                lift = (confidence / support_consequent)
+                if lift > 1:
+                    Result = "+Ve association"
+                elif lift == 1:
+                    Result = "No Association"
+                else:
+                    Result = "-Ve association"
 
                  
-                    rule = {
+                rule = {
                         "Antecedent": antecedent,
                         "Consequent": consequent,
                         "Support": support_itemset,
@@ -52,6 +52,6 @@ def generate_association_rules(levels, supports, min_confidence):
                         "Lift": lift,
                         "The Association": Result
                     }
-                    Final_Rules.append(rule)
+                Final_Rules.append(rule)
 
     return Final_Rules
